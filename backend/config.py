@@ -15,7 +15,10 @@ EULERPOOL_API_KEY = os.getenv('EULERPOOL_API_KEY', '')
 HUGGINGFACE_API_KEY = os.getenv('HUGGINGFACE_API_KEY', '')
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'ai-money-mentor-dev-secret-key-32b')
-SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(_root, 'money_mentor.db')
+_database_url = os.getenv('DATABASE_URL', '')
+if _database_url.startswith('postgres://'):
+    _database_url = _database_url.replace('postgres://', 'postgresql://', 1)
+SQLALCHEMY_DATABASE_URI = _database_url or ('sqlite:///' + os.path.join(_root, 'money_mentor.db'))
 
 ALPHA_VANTAGE_BASE_URL = 'https://www.alphavantage.co/query'
 EULERPOOL_BASE_URL = 'https://api.eulerpool.com'

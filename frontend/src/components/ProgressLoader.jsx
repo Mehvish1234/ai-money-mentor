@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, Loader2, Circle } from 'lucide-react';
+import { API_BASE_URL } from '../api/client';
 
 const ALL_STEPS = [
   'Loading your financial profile...',
@@ -21,7 +22,7 @@ export default function ProgressLoader({ onComplete, token }) {
   const eventSourceRef = useRef(null);
 
   useEffect(() => {
-    const url = `/api/dashboard/refresh`;
+    const url = `${API_BASE_URL}/dashboard/refresh`;
     const es = new EventSource(url);
 
     // EventSource doesn't support custom headers, so we use a workaround:
