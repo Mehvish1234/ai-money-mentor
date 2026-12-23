@@ -1,5 +1,12 @@
 # AI Money Mentor
 
+## Live Demo
+
+- **Frontend (Vercel):** [https://ai-money-mentor-azure.vercel.app](https://ai-money-mentor-azure.vercel.app)
+- **Backend API (Render):** [https://ai-money-mentor-lvdl.onrender.com](https://ai-money-mentor-lvdl.onrender.com)
+- **API Health Check:** [https://ai-money-mentor-lvdl.onrender.com/api/health-check](https://ai-money-mentor-lvdl.onrender.com/api/health-check)
+
+
 Intelligent financial planning web application with three core modules:
 
 - **FIRE Path Planner** — Personalized month-by-month roadmap to Financial Independence
